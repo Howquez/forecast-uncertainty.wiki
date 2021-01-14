@@ -1,0 +1,2 @@
+# Overview
+The processing of the data is done [here](https://github.com/Howquez/forecast-uncertainty/blob/mpp-split/analysis/R/data.R). We'll briefly explain what the script does, how it does that and what the outcome is.
