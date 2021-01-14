@@ -12,13 +12,15 @@ In [this script](https://github.com/Howquez/forecast-uncertainty/blob/mpp-split/
 - one for main variables that we are interested in analyzing and 
 - one for control variables that are nor of primary interest.
 
+## Variables used for the `main` data table
+
 The main variables are marked by the following regex:
 ```"^participant\\.code$|_index_in_pages|Location$|Information$|matching_probability$|event_decision$|lower_bound$|best_guess$|upper_bound$|Accuracy$|Authenticity$|Credibility$|Comprehension$"```
 
 and capture the following variables:
 | name                                            | function                                                   | comment                                                                         |
 |-------------------------------------------------|------------------------------------------------------------|---------------------------------------------------------------------------------|
-| participant.code                                | unique participant ID                                      |                                                                                 |
+| participant.code                                | unique participant ID                                      | required to merge data tables                                                                                |
 | participant._index_in_pages                     | documents participants progress                            | ...and thus, whether she completed the survey                                   |
 | initialize.1.player.Location                    | treatment information                                      | documents which forecast was shown to participant                               |
 | initialize.1.player.Information                 | treatment information                                      | documents the level of information provided in the treatment                    |
@@ -32,6 +34,17 @@ and capture the following variables:
 | postMPP.1.player.lower_bound                    | same as MPP.1.player.lower_bound                           |                                                                                 |
 | postMPP.1.player.best_guess                     | same as MPP.1.player.best_guess                            |                                                                                 |
 | postMPP.1.player.upper_bound                    | same as MPP.1.player.upper_bound                           |                                                                                 |
-| terminate.1.player.Comprehension                | states perceived comprehension of treatment                | unincentivized question                                                         |
-| terminate.1.player.Accuracy                     | states accuracy comprehension of treatment                 | unincentivized question                                                         |
-| terminate.1.player.Authenticity                 | states authenticity comprehension of treatment             | unincentivized question                                                         
+| terminate.1.player.Comprehension                | may be used to ignore participants                         |                                                          |
+| terminate.1.player.Accuracy                     | states accuracy of treatment                               | unincentivized question                                                         |
+| terminate.1.player.Authenticity                 | states authenticity of treatment                           | unincentivized question    
+|                                                      
+| terminate.1.player.Credibility                  | states credibility of treatment                            | unincentivized question                                                         
+  
+
+## Variables used for the `control` data table
+These variables are captured using the following regex:
+```"^participant\\.code$|time_started$|visited$|participant\\.payoff$|^Baillon.1.player.window.*|^Baillon.1.player.browser$|review_|Age$|Gender$|Education$|Income$|Usage$"```
+
+This results in a list of variables called `.*.review_instructions` as well as `.*.review_weather` which count how often the participant reviewed the instructions respectively the weather information in a given app and round. In addition, we track the `window_width` as well as the `window_height` and the `browser` used. The former two variables are of interest because the decision screens are not optimized for smartphones in portrait orientation. The browser is interesting in case we experience any bugs in certain browsers. oTree also tracks the times a participant visited the survey (`participant.visited`), the first time she visited (`participant.time_started`) as well as her eventual payoff (`participant.payoff`) which does not include the showup-fee.
+
+Finally, we use demographics as control variables: `terminate.1.player.Age`, `terminate.1.player.Gender`, `terminate.1.player.Education`, `terminate.1.player.Income`. We also asked the participant how often she uses weather forecasts in `terminate.1.player.Usage`.
