@@ -1,5 +1,4 @@
-# Raw Data
-## Overview
+# Overview
 oTree writes data for different scopes such as participants, sessions, apps, rounds and players. One participant appears once per session and in only one session. Within a given session, she responds to several apps that may consist of multiple rounds. In each of these rounds, the participant takes the role of a player.
 
 A participant's information is stored in one row. The first columns contain participant-scope information such as a `participant.code` that serves as a unique identifier, `participant._current_page_name` documenting the participant's progress or `participant.time_started` and `participant.payoff`. Subsequently, session-scope variables that are not of interest for the analysis follow. Finally, player scope variables contain information about the participant's decisions in each app and in each round. As a consequence, the variables names are relatively long as the follow this naming convention: `[app].[round].player.[oTree-variable]`. The variable `Baillon.2.player.matching_probability` therefore lists the participant's matching probability in round 2 of the Baillon app.
@@ -8,7 +7,7 @@ The participants answered the Baillon as well as the MPP tasks twice. With the B
 
 Having 6 apps and in some cases multiple rounds, the resulting data contains more than 300 columns that need to be processed. The following  text shows the variables selected for the analysis.
 
-## Relevant Variables
+# Relevant Variables
 In [this script](https://github.com/Howquez/forecast-uncertainty/blob/mpp-split/analysis/R/data.R), we select the relevant variables using two regular expressions (regex):
 - one for main variables that we are interested in analyzing and 
 - one for control variables that are nor of primary interest.
