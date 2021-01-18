@@ -94,3 +94,14 @@ for(row in 1:NROW(mt)){
 ## MPP
 
 This tasks elicits the respondents' beliefs' quantiles. As a consequence, the values are temperatures. By design, respondents see weather forecasts for two different locations - Ilomantsi in Finland and Weiskirchen in Germany - and are paid according to the temperature outcome in these locations. To make the quantiles comparable, we'll normalize them by the forecasts. Instead of analyzing the temperatures of the respective quantiles, we thus analyze the distance of these temperatures to corresponding forecasts (irrespective of whether the respondent has seen the forecast yet or not).
+
+Considering the prior 25% quantile stored in the raw data's `MPP.1.player.lower_bound` for instance, we calculate `prior_LB` as 
+```r
+
+FC_LB <- ifelse(test = mt$initialize.1.Location == "Weiskirchen",
+                yes  = GER_LB,
+                no   = FIN_LB)
+
+prior_LB = MPP.1.lower_bound - FC_LB
+``` 
+Where `FIN_LB` and `GER_LB` are hard-coded variables describing the forecasts' lower bounds for Finland and Germany, respectively.
