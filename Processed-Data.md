@@ -90,3 +90,7 @@ for(row in 1:NROW(mt)){
   }
 }
 ```
+
+## MPP
+
+This tasks elicits the respondents' beliefs' quantiles. As a consequence, the values are temperatures. By design, respondents see weather forecasts for two different locations - Ilomantsi in Finland and Weiskirchen in Germany - and are paid according to the temperature outcome in these locations. To make the quantiles comparable, we'll normalize them by the forecasts. Instead of analyzing the temperatures of the respective quantiles, we thus analyze the distance of these temperatures to corresponding forecasts (irrespective of whether the respondent has seen the forecast yet or not).
