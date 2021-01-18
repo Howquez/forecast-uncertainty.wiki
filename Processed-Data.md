@@ -43,27 +43,28 @@ We can use this information to do the following:
 for(row in 1:NROW(mt)){
   
   for(app in c("Baillon", "postBaillon")){
-    #..first get a vector of event types
+
+    # STEP 1
     vector = c()
     for(round in 1:6){
       col = glue("{app}.{round}.event_decision")
       vector = append(vector, mt[row, get(col)])
     }
     
-    # consider composite events first and get the round numbers where composite events were shown
+    # STEP 2
     cEvents = str_which(string = vector,
                          pattern = "composite")
-    # now loop over these rounds to add the respective matching_probabilities
     CEPs = NULL # Compound-Event Probabilities
     for(compositeRound in cEvents){
       col <- glue("{app}.{compositeRound}.matching_probability")
       increment <- mt[row, get(col)]
       CEPs <- append(CEPs, increment)
     }
-    # average
+
+    # STEP 3
     ACEP = mean(CEPs, na.rm=TRUE)/100
     
-    # do the same for single events
+    # STEP 4
     sEvents <- str_which(string = vector,
                          pattern = "single")
     SEPs = NULL
@@ -74,13 +75,11 @@ for(row in 1:NROW(mt)){
     }
     ASEP = mean(SEPs, na.rm=TRUE)/100
     
-    # calculate Ambiguity Aversion Index (AAI)
     AAI = 1 - ACEP - ASEP
     
-    # calculate  ambiguity-generated insensitivity (a-insensitivity) index (AGII)
+    # STEP 5
     AGII = 3 * (1/3 - (ACEP - ASEP))
     
-    # write indices into the table
     if(app == "postBaillon"){
       mt[row, `:=` (post_AAI=AAI)]
       mt[row, `:=` (post_AGII=AGII)]
