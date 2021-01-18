@@ -36,8 +36,7 @@ and capture the following variables:
 | postMPP.1.player.upper_bound                    | same as MPP.1.player.upper_bound                           |                                                                                 |
 | terminate.1.player.Comprehension                | may be used to ignore participants                         |                                                          |
 | terminate.1.player.Accuracy                     | states accuracy of treatment                               | unincentivized question                                                         |
-| terminate.1.player.Authenticity                 | states authenticity of treatment                           | unincentivized question    
-|                                                      
+| terminate.1.player.Authenticity                 | states authenticity of treatment                           | unincentivized question    |                                                      
 | terminate.1.player.Credibility                  | states credibility of treatment                            | unincentivized question         |                                                
   
 
