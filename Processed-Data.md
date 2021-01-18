@@ -75,9 +75,9 @@ for(row in 1:NROW(mt)){
     }
     ASEP = mean(SEPs, na.rm=TRUE)/100
     
+    # STEP 5
     AAI = 1 - ACEP - ASEP
     
-    # STEP 5
     AGII = 3 * (1/3 - (ACEP - ASEP))
     
     if(app == "postBaillon"){
