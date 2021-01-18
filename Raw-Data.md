@@ -20,24 +20,24 @@ The main variables are marked by the following regex:
 and capture the following variables:
 | name                                            | function                                                   | comment                                                                         |
 |-------------------------------------------------|------------------------------------------------------------|---------------------------------------------------------------------------------|
-| participant.code                                | unique participant ID                                      | required to merge data tables                                                                                |
-| participant._index_in_pages                     | documents participants progress                            | ...and thus, whether she completed the survey                                   |
-| initialize.1.player.Location                    | treatment information                                      | documents which forecast was shown to participant                               |
-| initialize.1.player.Information                 | treatment information                                      | documents the level of information provided in the treatment                    |
-| Baillon.[1-6].player.matching_probability       | needed for the calculation of Baillon et al.'s indexes     | is the main variables (and the only choice to be made on corresponding screens) |
-| Baillon.[1-6].player.event_decision             | documents whether the given choice was composite or single |                                                                                 |
-| MPP.1.player.lower_bound                        | states lower belief quantile (25%)                         | elicited with asymmetric costs where overstating is more costly                 |
-| MPP.1.player.best_guess                         | states the belief's 50% quantile                           | elicited with symmetric costs                                                   |
-| MPP.1.player.upper_bound                        | states the upper belief quantile (75%)                     | elicited with asymmetric costs where understating is more costly                |
-| postBaillon.[1-6].player.matching_probability   | same as Baillon.[1-6].player.matching_probability          |                                                                                 |
-| postBaillon.[1-6].player.event_decision         | same as Baillon.[1-6].player.event_decision                |                                                                                 |
-| postMPP.1.player.lower_bound                    | same as MPP.1.player.lower_bound                           |                                                                                 |
-| postMPP.1.player.best_guess                     | same as MPP.1.player.best_guess                            |                                                                                 |
-| postMPP.1.player.upper_bound                    | same as MPP.1.player.upper_bound                           |                                                                                 |
-| terminate.1.player.Comprehension                | may be used to ignore participants                         |                                                          |
-| terminate.1.player.Accuracy                     | states accuracy of treatment                               | unincentivized question                                                         |
-| terminate.1.player.Authenticity                 | states authenticity of treatment                           | unincentivized question    |                                                      
-| terminate.1.player.Credibility                  | states credibility of treatment                            | unincentivized question         |                                                
+| `participant.code`                                | unique participant ID                                      | required to merge data tables                                                                                |
+| `participant._index_in_pages`                     | documents participants progress                            | ...and thus, whether she completed the survey                                   |
+| `initialize.1.player.Location`                    | treatment information                                      | documents which forecast was shown to participant                               |
+| `initialize.1.player.Information`                 | treatment information                                      | documents the level of information provided in the treatment                    |
+| `Baillon.[1-6].player.matching_probability`       | needed for the calculation of Baillon et al.'s indexes     | is the main variables (and the only choice to be made on corresponding screens) |
+| `Baillon.[1-6].player.event_decision`             | documents whether the given choice was composite or single |                                                                                 |
+| `MPP.1.player.lower_bound`                        | states lower belief quantile (25%)                         | elicited with asymmetric costs where overstating is more costly                 |
+| `MPP.1.player.best_guess`                         | states the belief's 50% quantile                           | elicited with symmetric costs                                                   |
+| `MPP.1.player.upper_bound`                        | states the upper belief quantile (75%)                     | elicited with asymmetric costs where understating is more costly                |
+| `postBaillon.[1-6].player.matching_probability`   | same as Baillon.[1-6].player.matching_probability          |                                                                                 |
+| `postBaillon.[1-6].player.event_decision`         | same as Baillon.[1-6].player.event_decision                |                                                                                 |
+| `postMPP.1.player.lower_bound`                    | same as MPP.1.player.lower_bound                           |                                                                                 |
+| `postMPP.1.player.best_guess`                     | same as MPP.1.player.best_guess                            |                                                                                 |
+| `postMPP.1.player.upper_bound`                    | same as MPP.1.player.upper_bound                           |                                                                                 |
+| `terminate.1.player.Comprehension`                | may be used to ignore participants                         |                                                          |
+| `terminate.1.player.Accuracy`                     | states accuracy of treatment                               | unincentivized question                                                         |
+| `terminate.1.player.Authenticity`                 | states authenticity of treatment                           | unincentivized question    |                                                      
+| `terminate.1.player.Credibility`                  | states credibility of treatment                            | unincentivized question         |                                                
   
 
 ## Variables used for the `control` data table
