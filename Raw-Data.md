@@ -10,7 +10,7 @@ Having 6 apps and in some cases multiple rounds, the resulting data contains mor
 # Relevant Variables
 In [this script](https://github.com/Howquez/forecast-uncertainty/blob/mpp-split/analysis/R/data.R), we select the relevant variables using two regular expressions (regex):
 - one for main variables that we are interested in analyzing and 
-- one for control variables that are nor of primary interest.
+- one for control variables that are not of primary interest.
 
 ## Variables used for the `main` data table
 
@@ -38,7 +38,7 @@ and capture the following variables:
 | terminate.1.player.Accuracy                     | states accuracy of treatment                               | unincentivized question                                                         |
 | terminate.1.player.Authenticity                 | states authenticity of treatment                           | unincentivized question    
 |                                                      
-| terminate.1.player.Credibility                  | states credibility of treatment                            | unincentivized question                                                         
+| terminate.1.player.Credibility                  | states credibility of treatment                            | unincentivized question         |                                                
   
 
 ## Variables used for the `control` data table
