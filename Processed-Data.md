@@ -114,6 +114,6 @@ While the distance of the posterior belief is interesting, the more important va
 diff_BG = postMPP.1.player.best_guess - MPP.1.best_guess
 
 # update in uncertainty (measured as the quantile width)
-diff_width = (MPP.1.player.lower_bound - MPP.1.upper_bound) - (postMPP.1.lower_bound - postMPP.1.upper_bound)
+diff_width = (MPP.1.player.lower_bound - MPP.1.player.upper_bound) - (postMPP.1.player.lower_bound - postMPP.1.player.upper_bound)
 ```
 and denote the resulting variables by a _diff_-prefix.
