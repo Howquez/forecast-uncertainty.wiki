@@ -111,7 +111,7 @@ Where `FIN_LB` and `GER_LB` are hard-coded variables describing the forecasts' l
 While the distance of the posterior belief is interesting, the more important variables describe the update between the prior and the posterior beliefs. We therefore calculate variables as posterior minus prior
 ```r
 # update in distance
-diff_BG = postMPP.1.player.best_guess - MPP.1.best_guess
+diff_BG = postMPP.1.player.best_guess - MPP.1.player.best_guess
 
 # update in uncertainty (measured as the quantile width)
 diff_width = (MPP.1.player.lower_bound - MPP.1.player.upper_bound) - (postMPP.1.player.lower_bound - postMPP.1.player.upper_bound)
